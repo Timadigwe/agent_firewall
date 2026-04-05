@@ -1,0 +1,25 @@
+[toolchain]
+anchor_version = "0.32.1"
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+agent_firewall = "7mVZWaqDakBts8r8rMe3Ea5cGo2kP8DUVJ64ka9gU9Uw"
+mock_swap = "JAjcUuypQsFa8i3hRA2kaK1k1VqPK2SZB1VTaq6amh8h"
+
+[programs.devnet]
+agent_firewall = "7mVZWaqDakBts8r8rMe3Ea5cGo2kP8DUVJ64ka9gU9Uw"
+mock_swap = "JAjcUuypQsFa8i3hRA2kaK1k1VqPK2SZB1VTaq6amh8h"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

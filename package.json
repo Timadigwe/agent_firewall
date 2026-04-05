@@ -1,0 +1,28 @@
+{
+  "license": "ISC",
+  "scripts": {
+    "lint:fix": "prettier */*.js \"*/**/*{.js,.ts}\" -w",
+    "lint": "prettier */*.js \"*/**/*{.js,.ts}\" --check",
+    "demo": "ts-node scripts/agent_firewall_demo.ts",
+    "demo:local": "BASE_RPC=http://127.0.0.1:8899 ER_RPC=http://127.0.0.1:7799 ts-node scripts/agent_firewall_demo.ts",
+    "test:local-er": "EPHEMERAL_PROVIDER_ENDPOINT=http://127.0.0.1:7799 EPHEMERAL_WS_ENDPOINT=ws://127.0.0.1:7800 anchor test --provider.cluster localnet --skip-local-validator --skip-build",
+    "test:local-er:no-deploy": "EPHEMERAL_PROVIDER_ENDPOINT=http://127.0.0.1:7799 EPHEMERAL_WS_ENDPOINT=ws://127.0.0.1:7800 anchor test --provider.cluster localnet --skip-local-validator --skip-build --skip-deploy"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "0.32.1",
+    "@magicblock-labs/ephemeral-rollups-sdk": "0.6.5"
+  },
+  "devDependencies": {
+    "@solana/web3.js": "^1.98.4",
+    "@types/node": "^22.10.0",
+    "chai": "^4.3.4",
+    "mocha": "^9.0.3",
+    "ts-mocha": "^10.0.0",
+    "@types/bn.js": "^5.1.0",
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^9.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3",
+    "prettier": "^2.6.2"
+  }
+}
